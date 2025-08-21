@@ -22,12 +22,15 @@ namespace MinhaAPI.Controllers
             // Aqui você pode injetar serviços necessários, como o contexto do banco de dados
         }
 
+
+
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var prosdutos = await _contexDB.Produtos.ToListAsync();
             return Ok(prosdutos);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] Produto produto)
@@ -54,5 +57,40 @@ namespace MinhaAPI.Controllers
             await _contexDB.SaveChangesAsync(); // Salva as alterações no banco de dados
             return Ok("Produto removido com sucesso"); // Retorna uma mensagem de sucesso
         }
+
+        [HttpGet("{id}")]
+        public async Task <IActionResult> GetById([FromRoute] int id)
+        {
+            var produto = await _contexDB.Produtos.FindAsync(id);
+            if(produto == null)
+            {
+                return NotFound($"{nameof(Produto)}.");
+            }
+            return Ok(produto);
+
+        }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update([FromRoute] int id ,[FromBody] Produto produto)
+        {
+            if(id != produto.Id)
+            {
+                BadRequest("id não corresponde");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            bool exists = await _contexDB.Produtos.AnyAsync(p => p.Id == id);
+            if (!exists)
+            {
+                return NotFound(new {error = true, message = exists});
+            }
+            _contexDB.Entry(produto).State = EntityState.Modified; // Marca o produto como modificado
+            await _contexDB.SaveChangesAsync();
+
+            return Ok("Produto Atualizado");
+        }
+
     }
 }

@@ -9,5 +9,7 @@ namespace MinhaAPI.Data
 
         public DbSet<Produto> Produtos { get; set; }
 
+        public DbSet<Usuario> Usuario { get; set; }
+
     }
 }

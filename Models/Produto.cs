@@ -21,5 +21,7 @@ namespace MinhaAPI.Models
         [StringLength(500, ErrorMessage = "A descrição deve ter no máximo 500 caracteres")]
         public string Descricao { get; set; } = string.Empty;
 
+        
+
     }
 }
